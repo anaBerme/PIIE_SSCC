@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap');
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --color-sscc-blue: #004a99;
+  --color-sscc-gold: #f1c40f;
+  --color-sscc-red: #e74c3c;
+  --color-sscc-dark: #002d5d;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-800;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading uppercase;
+  }
+}
+
+@layer components {
+  .nav-link { 
+    @apply relative transition-colors duration-300 font-bold uppercase tracking-[0.2em] text-[11px];
+  }
+  .nav-link::after {
+    @apply content-[''] absolute w-0 h-0.5 -bottom-1 left-0 bg-sscc-gold transition-all duration-300;
+  }
+  .nav-link:hover::after { 
+    @apply w-full;
+  }
+  .glass-card {
+    @apply bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl;
+  }
+}
+
